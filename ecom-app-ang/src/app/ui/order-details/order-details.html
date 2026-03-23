@@ -1,0 +1,59 @@
+<div class="p-3">
+  <div class="card">
+    <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+      <h5 class="mb-0"> Orders Details :    {{orderId}}</h5></div>
+    <div class="card-body">
+      <div class="row mb-3">
+      @if (ordersdetails){
+      <ul class="list-group">
+        <li class="list-group-item">
+          <div class="d-flex align-items-center gap-3">
+            <span class="fw-bold">Date : </span>{{ordersdetails?.date}}</div></li>
+        <li class="list-group-item">
+          <div class="d-flex align-items-center gap-3">
+          <span class="fw-bold"> State : </span>
+          <span class="badge rounded-pill"  [ngClass]="{
+          'bg-warning text-dark': ordersdetails?.orderState === 'PENDING',
+          'bg-info text-white': ordersdetails?.orderState === 'SHIPPED',
+          'bg-success text-white': ordersdetails?.orderState === 'DELIVERED',
+          'bg-danger text-white': ordersdetails?.orderState === 'CANCELLED'
+        }"
+                style="display: inline-flex; align-items: center; gap: 6px;">
+    <span style="width: 8px; height: 8px; border-radius: 50%; background-color: white; display: inline-block;" >
+      </span>{{ordersdetails?.orderState}} </span> </div> </li>
+      </ul>
+
+      <table class="table">
+        <thead>
+        <tr>
+          <th class="bg bg-dark text-white">Id</th>
+          <th class="bg bg-dark text-white">Product Name</th>
+          <th class="bg bg-dark text-white">Price</th>
+          <th class="bg bg-dark text-white">Quantity</th>
+          <th class="bg bg-dark text-white">Amount</th>
+        </tr>
+        </thead>
+        <tbody>
+          @for (o of ordersdetails?.productItems; track $index){
+        <tr>
+          <td>{{o.id}}</td>
+          <td>{{o.product?.name}}</td>
+          <td>{{o.price|number: '0.2-2'}}</td>
+          <td>{{o.quantity}}</td>
+          <td>{{o.quantity * o.price | number: '0.2-2'}}</td>
+        </tr>
+          }
+        </tbody>
+        <tfoot>
+        <tr class="table-dark fw-bold" >
+        <td colspan="4" class="bg bg-dark text-white" >Total :</td>
+        <td >{{getTotal(ordersdetails)|number: '0.2-2'}}</td>
+        </tr>
+        </tfoot>
+      </table>
+      }
+      </div>
+
+        </div>
+</div>
+</div>

@@ -1,0 +1,28 @@
+<div class="p-3">
+  <div class="card">
+    <div class="card-header"> Orders</div>
+    <div class="card-body">
+      <h2>Order</h2>
+      <table class="table">
+        <thead>
+        <tr>
+          <th>ID</th>  <th>Date</th>  <th>State</th> <th>Product Count</th>
+        </tr>
+        </thead>
+        <tbody>
+          @for (o of order; track $index){
+            <tr>
+              <td>{{o.orderId}}</td>
+              <td>{{o.date}}</td>
+              <td>{{o.orderState}}</td>
+              <td>{{o.productItems.length}}</td>
+              <td>
+                <button class="btn btn-success" (click)="getOrderdetails(o)" )>Order Details</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
